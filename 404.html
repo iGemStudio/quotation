@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="robots" content="noindex">
-<title>i-Gem Studio 報價單 Quotation</title>
-<meta property="og:title" content="i-Gem Studio 報價單 Quotation">
-<meta property="og:description" content="請開啟連結確認報價內容並線上簽署">
+<title>i-Gem Studio 專案合作委刊單</title>
+<meta property="og:title" content="i-Gem Studio 專案合作委刊單">
+<meta property="og:description" content="請開啟連結確認內容並完成簽章">
 <style>
 :root{--ink:#2d2a26;--mu:#636569;--ln:#d5dae9;--br:#406084;--so:#e4e6f1;--ok:#4f7a28;--wn:#b07a10;--bd:#981735;--bg:#eef0f6}
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ label{font-size:12px;color:var(--mu);display:block;margin:0 0 3px}
 .ql{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #e4e6f1;cursor:pointer}
 .ql:hover{background:var(--so)}
 .st{font-size:12px;padding:2px 8px;border-radius:10px;background:#e4e6f1;white-space:nowrap}
-.st.ok{background:#e8f0df;color:var(--ok)}.st.x{background:#f4e1e4;color:var(--bd)}.st.sd{background:#dce6f3;color:var(--br)}
+.st.ok{background:#e8f0df;color:var(--ok)}.st.wt{background:#f7ecd4;color:var(--wn)}.st.x{background:#f4e1e4;color:var(--bd)}.st.sd{background:#dce6f3;color:var(--br)}
 .lseg{flex-wrap:wrap;gap:2px}.lseg button{flex:1 1 auto;padding:7px 10px;white-space:nowrap}
 .qcb{width:26px;flex:none;display:flex;align-items:center;justify-content:center;align-self:stretch}.qcb input{width:20px;height:20px;margin:0;accent-color:var(--br)}
 .qbar{display:flex;gap:8px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--so)}.qbar.lt{background:none;padding:4px 2px}
@@ -133,19 +133,21 @@ body.mob .pt td:nth-child(5){grid-column:1/3}
 body.mob .pt td:nth-child(6){text-align:right!important}
 body.mob .pt td:nth-child(6) button{padding:6px 16px}
 </style>
-<style>.brand{background:#406084;color:#fff;padding:10px 14px;font-weight:600;letter-spacing:.5px}.brand small{opacity:.8;font-weight:400;margin-left:6px}@media print{.brand{display:none}}</style>
+<style>.brand{background:#406084;color:#fff;padding:10px 14px;font-weight:600;letter-spacing:.5px}.brand small{opacity:.8;font-weight:400;margin-left:6px}@media print{.brand{display:none}}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.how button{padding:12px 8px;line-height:1.4}.how button.on{background:var(--br);color:#fff}.how small{display:block;font-size:12px;opacity:.85}
+.step{font-weight:600;margin:12px 0 6px}.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs div{position:relative}.thumbs img{width:90px;height:120px;object-fit:cover;border:1px solid var(--ln);border-radius:6px}.thumbs b{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-weight:400}</style>
 </head>
 <body>
-<div class="brand">i-Gem Studio<small>報價單 Quotation</small></div>
-<div id="root"><div class="loading">載入報價單…</div></div>
+<div class="brand">i-Gem Studio<small>專案合作委刊單</small></div>
+<div id="root"><div class="loading">載入委刊單…</div></div>
 <div class="toast" id="toast"></div>
 <script>
-/* 客戶簽名頁（放在 GitHub Pages）：資料透過 Apps Script 的 doPost 讀寫 */
+/* 客戶簽章頁（放在 GitHub Pages）：資料透過 Apps Script 的 doPost 讀寫 */
 var GAS='https://script.google.com/macros/s/AKfycbyF2okkMgzBRDlfqf6xLHS1XPf9OouvaDKbs3SRRXakUzdIw8lPJjVY-Owhu3Fw00CS/exec';
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on');},2200);}
-/* 呼叫 Apps Script；手機偶爾會收不到回應而卡住，所以設逾時，doc/info 逾時自動重試 */
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on');},2600);}
+/* 呼叫 Apps Script；手機偶爾會收不到回應而卡住，所以設逾時，讀取逾時自動重試 */
 function pub1(req,ms){
   if(window.SERVER) return new Promise(function(ok){setTimeout(function(){ok(JSON.parse(JSON.stringify(SERVER.pub(JSON.parse(JSON.stringify(req))))));},30);});
   var ac=window.AbortController?new AbortController():null,tm=ac&&setTimeout(function(){ac.abort();},ms);
@@ -176,60 +178,94 @@ function parseLink(){
   return m?{no:'Q'+m[1],t:m[2]}:null;
 }
 function fail(msg){$('root').innerHTML='<div class="center card"><h2>無法開啟</h2><p>'+esc(msg)+'</p></div>';}
+var HOW='stamp',IMGS=[];
 function clientPage(no,t){
-  $('root').innerHTML='<div class="loading">載入報價單…</div>';
+  $('root').innerHTML='<div class="loading">載入委刊單…</div>';
   pub({a:'doc',no:no,t:t}).then(function(r){
     if(r.err) return fail(r.err);
     var h='<div class="page" style="max-width:860px"><div class="card" id="printArea"><div id="docv">'+r.html+'</div></div>';
-    if(r.signed) h+='<div class="card"><h2>✅ 這份報價單已簽署</h2>'+(r.pdf?'<a href="'+esc(r.pdf)+'" target="_blank" rel="noopener"><button class="p">下載 PDF</button></a>':'')+'</div>';
-    else h+=custForm(r.cust||{})+'<div class="card"><h2>確認簽署</h2><label>簽署人姓名</label><input id="sn" placeholder="請輸入姓名"><div style="height:10px"></div><label>請在框內簽名</label><canvas class="pad" id="cpad"></canvas>'
-      +'<div style="margin-top:6px"><button class="s g" onclick="CP.clear()">清除重簽</button></div>'
-      +'<label class="sw" style="margin-top:10px"><input type="checkbox" id="agree">我已詳閱並同意本報價單內容與條款</label>'
-      +'<button class="p" style="width:100%;margin-top:8px" id="sbtn" onclick="clientSign()">送出簽名</button></div>';
+    if(r.status==='待確認') h+='<div class="card"><h2>✅ 已收到您的簽章</h2><p>i-Gem Studio 確認後會完成用印，屆時重新打開這個連結即可下載正式委刊單 PDF。</p></div>';
+    else if(r.signed) h+='<div class="card"><h2>✅ 已完成簽約</h2>'+(r.pdf?'<a href="'+esc(r.pdf)+'" target="_blank" rel="noopener"><button class="p">下載委刊單 PDF</button></a>':'')+'</div>';
+    else h+=custForm(r.cust||{})+signCard();
     h+='<div style="text-align:center;margin-bottom:20px"><button class="g" onclick="window.print()">🖨 列印</button></div></div>';
     $('root').innerHTML=h;
-    if(!r.signed) window.CP=pad($('cpad'));
+    if(!r.signed) setHow(HOW);
   },function(){fail('連線失敗，請稍後重新整理再試一次');});
 }
-var CF=[['to','客戶名稱（公司或個人）','',1],['title','發票抬頭（空白＝同客戶名稱）',''],['taxId','統一編號','numeric'],['contact','聯絡人',''],['phone','聯絡電話','tel'],['email','Email','email'],['addr','地址','']];
+var CF=[['to','公司名稱（個人請填姓名）','',1],['brand','品牌名稱',''],['taxId','統一編號','numeric'],['title','發票抬頭（空白＝同公司名稱）',''],['contact','聯絡人',''],['phone','聯絡電話','tel'],['email','Email','email'],['addr','地址','']];
 function custForm(c){
-  return '<div class="card"><h2>貴公司資料</h2><p class="hint" style="margin-top:0">請填寫或確認以下資料，會印在報價單上（專案名稱由我方填寫）。</p>'
+  return '<div class="card"><h2>1. 甲方（貴公司）資料</h2><p class="hint" style="margin-top:0">請填寫或確認以下資料，會印在委刊單上（專案名稱由我方填寫）。</p>'
    +CF.map(function(f){return '<label>'+f[1]+(f[3]?' <span style="color:var(--bd)">*</span>':'')+'</label><input id="cf-'+f[0]+'" value="'+esc(c[f[0]]||'')+'"'+(f[2]?' inputmode="'+f[2]+'"':'')+(f[0]==='taxId'?' maxlength="8"':'')+' style="margin-bottom:8px">';}).join('')
-   +'<button class="g" style="width:100%" id="cfbtn" onclick="saveCust()">更新到報價單上</button></div>';
+   +'<button class="g" style="width:100%" id="cfbtn" onclick="saveCust()">更新到委刊單上</button></div>';
 }
+function signCard(){
+  return '<div class="card"><h2>2. 簽章方式</h2><div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋大小章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>'
+   +'<div id="hw-body"></div>'
+   +'<label class="sw" style="margin-top:10px"><input type="checkbox" id="agree">我已詳閱並同意本委刊單內容與約定事項</label>'
+   +'<button class="p" style="width:100%;margin-top:8px" id="sbtn" onclick="submitSign()">送出</button></div>';
+}
+function setHow(k){
+  HOW=k;['stamp','sign'].forEach(function(x){var b=$('hw-'+x);if(b)b.classList.toggle('on',x===k);});
+  var nm=$('sn')?$('sn').value:'';
+  if(k==='stamp') $('hw-body').innerHTML='<div class="step">① 下載／列印委刊單</div><p class="hint" style="margin:0 0 6px">會先把上面填的資料更新到委刊單，再開啟列印（手機可選「儲存為 PDF」）。</p><button onclick="printDoc()">🖨 列印／存成 PDF</button>'
+    +'<div class="step">② 蓋公司大小章，拍照上傳</div><p class="hint" style="margin:0 0 6px">每一頁都拍，最多 6 張；請拍清楚、完整。</p><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div class="thumbs" id="thumbs"></div>'
+    +'<div class="step">③ 聯絡人姓名</div><input id="sn" placeholder="上傳人姓名" value="'+esc(nm)+'">';
+  else $('hw-body').innerHTML='<label>簽署人姓名</label><input id="sn" placeholder="請輸入姓名" value="'+esc(nm)+'"><div style="height:10px"></div><label>請在框內簽名</label><canvas class="pad" id="cpad"></canvas>'
+    +'<div style="margin-top:6px"><button class="s g" onclick="CP.clear()">清除重簽</button></div>';
+  if(k==='sign') window.CP=pad($('cpad')); else drawThumbs();
+}
+function shrink(file){
+  return new Promise(function(ok,no){
+    var rd=new FileReader();rd.onerror=no;
+    rd.onload=function(){var im=new Image();im.onerror=function(){no(new Error('不是圖片'));};
+      im.onload=function(){var k=Math.min(1,1800/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+        var c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',0.82));};
+      im.src=rd.result;};
+    rd.readAsDataURL(file);
+  });
+}
+function addImgs(el){
+  var fs=[].slice.call(el.files||[]);el.value='';
+  if(IMGS.length+fs.length>6){toast('最多 6 張');fs=fs.slice(0,6-IMGS.length);}
+  Promise.all(fs.map(shrink)).then(function(a){IMGS=IMGS.concat(a);drawThumbs();},function(){toast('有檔案不是圖片，請重新選擇');});
+}
+function drawThumbs(){var t=$('thumbs');if(t)t.innerHTML=IMGS.map(function(d,i){return '<div><img src="'+d+'"><b onclick="IMGS.splice('+i+',1);drawThumbs()">×</b></div>';}).join('');}
 function custVal(){var o={};CF.forEach(function(f){o[f[0]]=$('cf-'+f[0]).value.trim();});return o;}
 function custChk(c){
-  if(!c.to) return '請填寫客戶名稱';
+  if(!c.to) return '請填寫公司名稱';
   if(c.taxId&&!/^\d{8}$/.test(c.taxId)) return '統一編號要是 8 位數字';
   if(c.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Email 格式不對';
   return '';
 }
-function saveCust(){
-  var c=custVal(),e=custChk(c);if(e) return toast(e);
+function saveCust(quiet){
+  var c=custVal(),e=custChk(c);if(e){toast(e);$('cf-to').focus();return Promise.reject(e);}
   $('cfbtn').disabled=true;
-  pub({a:'info',no:L.no,t:L.t,cust:c}).then(function(r){
+  return pub({a:'info',no:L.no,t:L.t,cust:c}).then(function(r){
     $('cfbtn').disabled=false;
-    if(r.err) return toast(r.err);
-    $('docv').innerHTML=r.html;toast('已更新到報價單上');
-  },function(){$('cfbtn').disabled=false;toast('連線失敗，請再試一次');});
+    if(r.err){toast(r.err);throw r.err;}
+    $('docv').innerHTML=r.html;if(!quiet)toast('已更新到委刊單上');
+  },function(e){$('cfbtn').disabled=false;toast('連線失敗，請再試一次');throw e;});
 }
-function clientSign(){
+function printDoc(){toast('更新資料中…');saveCust(true).then(function(){setTimeout(function(){window.print();},300);},function(){});}
+function submitSign(){
   var cu=custVal(),ce=custChk(cu);if(ce){toast(ce);$('cf-to').focus();return;}
-  if(!$('sn').value.trim()) return toast('請填寫簽署人姓名');
-  if(CP.empty()) return toast('請在框內簽名');
+  var nm=$('sn').value.trim();if(!nm) return toast(HOW==='stamp'?'請填寫聯絡人姓名':'請填寫簽署人姓名');
+  var req={a:HOW,no:L.no,t:L.t,name:nm,cust:cu};
+  if(HOW==='stamp'){if(!IMGS.length) return toast('請上傳蓋好章的委刊單照片');req.imgs=IMGS;}
+  else{if(CP.empty()) return toast('請在框內簽名');req.png=CP.data();}
   if(!$('agree').checked) return toast('請勾選同意');
   var b=$('sbtn');b.disabled=true;b.textContent='送出中…';
-  function done(){toast('簽署完成，謝謝！');clientPage(L.no,L.t);}
-  function reset(m){toast(m);b.disabled=false;b.textContent='送出簽名';}
-  /* 送出後沒收到回應：去查這份是不是已經簽好了 */
-  function check(){b.textContent='確認中…';pub({a:'doc',no:L.no,t:L.t},15000).then(function(r){if(r.signed)done();else reset('沒有送出成功，請再按一次');},function(){reset('網路不穩，請重新整理頁面確認是否已簽署');});}
-  pub({a:'sign',no:L.no,t:L.t,name:$('sn').value.trim(),png:CP.data(),cust:cu},40000,1).then(function(r){
-    if(r.err){if(/已經簽署/.test(r.err))return done();return reset(r.err);}
+  function done(){toast('已送出，謝謝！');IMGS=[];clientPage(L.no,L.t);}
+  function reset(m){toast(m);b.disabled=false;b.textContent='送出';}
+  /* 送出後沒收到回應：去查這份是不是已經送成功了 */
+  function check(){b.textContent='確認中…';pub({a:'doc',no:L.no,t:L.t},15000).then(function(r){if(r.signed)done();else reset('沒有送出成功，請再按一次');},function(){reset('網路不穩，請重新整理頁面確認是否已送出');});}
+  pub(req,60000,1).then(function(r){
+    if(r.err){if(/已經簽章/.test(r.err))return done();return reset(r.err);}
     done();
   },check);
 }
 var L=parseLink();
-if(L) clientPage(L.no,L.t); else fail('連結不完整，請向報價方索取正確的報價單連結');
+if(L) clientPage(L.no,L.t); else fail('連結不完整，請向 i-Gem Studio 索取正確的委刊單連結');
 </script>
 </body>
 </html>
