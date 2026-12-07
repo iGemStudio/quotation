@@ -186,10 +186,10 @@ function clientPage(no,t){
     var h='<div class="page" style="max-width:860px"><div class="card" id="printArea"><div id="docv">'+r.html+'</div></div>';
     if(r.status==='待確認') h+='<div class="card"><h2>✅ 已收到您的簽章</h2><p>i-Gem Studio 確認後會完成用印，屆時重新打開這個連結即可下載正式委刊單 PDF。</p></div>';
     else if(r.signed) h+='<div class="card"><h2>✅ 已完成簽約</h2>'+(r.pdf?'<a href="'+esc(r.pdf)+'" target="_blank" rel="noopener"><button class="p">下載委刊單 PDF</button></a>':'')+'</div>';
-    else h+=custForm(r.cust||{})+signCard();
+    else h+=custForm(r.cust||{})+signCard(r.how);
     h+='<div style="text-align:center;margin-bottom:20px"><button class="g" onclick="window.print()">🖨 列印</button></div></div>';
     $('root').innerHTML=h;
-    if(!r.signed) setHow(HOW);
+    if(!r.signed) setHow(r.how==='stamp'?'stamp':HOW);
   },function(){fail('連線失敗，請稍後重新整理再試一次');});
 }
 var CF=[['to','公司名稱（個人請填姓名）','',1],['brand','品牌名稱',''],['taxId','統一編號','numeric'],['title','發票抬頭（空白＝同公司名稱）',''],['contact','聯絡人',''],['phone','聯絡電話','tel'],['email','Email','email'],['addr','地址','']];
@@ -198,8 +198,9 @@ function custForm(c){
    +CF.map(function(f){return '<label>'+f[1]+(f[3]?' <span style="color:var(--bd)">*</span>':'')+'</label><input id="cf-'+f[0]+'" value="'+esc(c[f[0]]||'')+'"'+(f[2]?' inputmode="'+f[2]+'"':'')+(f[0]==='taxId'?' maxlength="8"':'')+' style="margin-bottom:8px">';}).join('')
    +'<button class="g" style="width:100%" id="cfbtn" onclick="saveCust()">更新到委刊單上</button></div>';
 }
-function signCard(){
-  return '<div class="card"><h2>2. 簽章方式</h2><div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋大小章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>'
+function signCard(how){
+  if(how==='stamp') HOW='stamp';
+  return '<div class="card"><h2>2. 簽章方式</h2>'+(how==='stamp'?'<p class="hint" style="margin-top:0">本委刊單須由貴公司蓋公司大小章（列印蓋章後拍照上傳）。</p>':'<div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋大小章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>')
    +'<div id="hw-body"></div>'
    +'<label class="sw" style="margin-top:10px"><input type="checkbox" id="agree">我已詳閱並同意本委刊單內容與約定事項</label>'
    +'<button class="p" style="width:100%;margin-top:8px" id="sbtn" onclick="submitSign()">送出</button></div>';
