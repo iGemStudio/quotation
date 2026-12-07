@@ -200,7 +200,7 @@ function custForm(c){
 }
 function signCard(how){
   if(how==='stamp') HOW='stamp';
-  return '<div class="card"><h2>2. 簽章方式</h2>'+(how==='stamp'?'<p class="hint" style="margin-top:0">本委刊單須由貴公司蓋公司大小章（列印蓋章後拍照上傳）。</p>':'<div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋大小章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>')
+  return '<div class="card"><h2>2. 簽章方式</h2>'+(how==='stamp'?'<p class="hint" style="margin-top:0">本委刊單須由貴公司蓋公司章（列印蓋章後拍照上傳）。</p>':'<div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋公司章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>')
    +'<div id="hw-body"></div>'
    +'<label class="sw" style="margin-top:10px"><input type="checkbox" id="agree">我已詳閱並同意本委刊單內容與約定事項</label>'
    +'<button class="p" style="width:100%;margin-top:8px" id="sbtn" onclick="submitSign()">送出</button></div>';
@@ -209,7 +209,7 @@ function setHow(k){
   HOW=k;['stamp','sign'].forEach(function(x){var b=$('hw-'+x);if(b)b.classList.toggle('on',x===k);});
   var nm=$('sn')?$('sn').value:'';
   if(k==='stamp') $('hw-body').innerHTML='<div class="step">① 下載／列印委刊單</div><p class="hint" style="margin:0 0 6px">會先把上面填的資料更新到委刊單，再開啟列印（手機可選「儲存為 PDF」）。</p><button onclick="printDoc()">🖨 列印／存成 PDF</button>'
-    +'<div class="step">② 蓋公司大小章，拍照上傳</div><p class="hint" style="margin:0 0 6px">每一頁都拍，最多 6 張；請拍清楚、完整。</p><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div class="thumbs" id="thumbs"></div>'
+    +'<div class="step">② 蓋公司章，拍照上傳</div><p class="hint" style="margin:0 0 6px">每一頁都拍，最多 6 張；請拍清楚、完整。</p><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div class="thumbs" id="thumbs"></div>'
     +'<div class="step">③ 聯絡人姓名</div><input id="sn" placeholder="上傳人姓名" value="'+esc(nm)+'">';
   else $('hw-body').innerHTML='<label>簽署人姓名</label><input id="sn" placeholder="請輸入姓名" value="'+esc(nm)+'"><div style="height:10px"></div><label>請在框內簽名</label><canvas class="pad" id="cpad"></canvas>'
     +'<div style="margin-top:6px"><button class="s g" onclick="CP.clear()">清除重簽</button></div>';
