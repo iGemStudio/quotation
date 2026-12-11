@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>報價單系統</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eef0f6;color:#2d2a26;font:15px/1.6 -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}.c{max-width:340px;margin:14vh auto 0;background:#fff;border:1px solid #d5dae9;border-radius:12px;padding:24px;text-align:center}h1{font-size:20px;margin:0 0 8px}p{margin:0 0 14px;color:#636569}input,button{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:8px;border:1px solid #d5dae9}button{margin-top:10px;background:#406084;color:#fff;border:0;cursor:pointer}</style>
+</head>
+<body>
+<div class="c"><h1>報價單系統</h1><p id="m">載入中…</p><form id="f" hidden><input id="pw" type="password" placeholder="管理密碼" autocomplete="current-password"><button>登入</button></form></div>
+<script>
+(function(){
+var GAS='https://script.google.com/macros/s/AKfycbyF2okkMgzBRDlfqf6xLHS1XPf9OouvaDKbs3SRRXakUzdIw8lPJjVY-Owhu3Fw00CS/exec';
+function $(i){return document.getElementById(i);}
+function call(req){
+  return fetch(GAS+'?r='+Date.now(),{method:'POST',body:JSON.stringify({adm:req}),credentials:'omit',redirect:'follow',cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+}
+function tk(v){try{if(v===undefined)return localStorage.getItem('qtk');if(v===null)localStorage.removeItem('qtk');else localStorage.setItem('qtk',v);}catch(e){return null;}}
+function form(t){$('m').textContent=t;$('f').hidden=false;$('pw').focus();}
+/* 讓系統頁面原本的 google.script 呼叫改走 fetch */
+function shim(){
+  function runner(ok,no){
+    var o={withSuccessHandler:function(f){return runner(f,no);},withFailureHandler:function(f){return runner(ok,f);}};
+    o.api=function(req){call(req).then(function(r){if(ok)ok(r);},function(e){if(no)no(e);});};
+    return o;
+  }
+  var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v;});
+  window.google={script:{run:runner(),url:{getLocation:function(f){f({parameter:p});}}}};
+}
+function load(t){
+  $('f').hidden=true;$('m').textContent='載入系統中…';
+  call({a:'app',tk:t}).then(function(r){
+    if(r.err==='auth'){tk(null);return form('請輸入管理密碼');}
+    if(!r.html)return form(r.err||'載入失敗，請再試一次');
+    tk(t);shim();
+    document.open();document.write(r.html);document.close();
+  }).catch(function(){form('連線失敗，請重新整理再試');});
+}
+$('f').onsubmit=function(e){
+  e.preventDefault();$('m').textContent='登入中…';
+  call({a:'login',pw:$('pw').value}).then(function(r){if(r.tk)load(r.tk);else form(r.err||'登入失敗');}).catch(function(){form('連線失敗，請再試一次');});
+};
+var t=tk();if(t)load(t);else form('請輸入管理密碼');
+})();
+</script>
+</body>
+</html>
