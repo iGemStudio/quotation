@@ -92,7 +92,7 @@ button.d{background:var(--bd);border-color:var(--bd);color:#fff}
 .pad{width:100%;height:170px;border:1px dashed #a7a8a9;border-radius:8px;touch-action:none;background:#fff;display:block}
 .center{max-width:420px;margin:60px auto;padding:0 16px}
 .loading{text-align:center;color:var(--mu);padding:40px}
-#docv{background:#fff;padding:18px;border-radius:8px}
+#docv{background:#fff;border-radius:12px;overflow:hidden}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}.modal{background:none}@page{size:A4;margin:12mm}}
 .pt{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}.pt th{background:var(--so);color:var(--br);font-weight:600;text-align:left;padding:6px 8px;white-space:nowrap}.pt td{border-bottom:1px solid #e4e6f1;padding:7px 8px;vertical-align:top}.pt .r{text-align:right;white-space:nowrap}.pt .d{font-size:11.5px;color:var(--mu);margin-top:2px;white-space:pre-wrap}.ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}.mk{font-size:11px;padding:1px 6px;border-radius:8px;white-space:nowrap}.mk.lo{background:#fdf0d8;color:#8a5a00}.mk.in{background:#e8f0df;color:var(--ok)}.mk.hi{background:#f4e1e4;color:var(--bd)}.pin{width:96px;text-align:right;padding:4px 6px;font-size:14px}
 @media print{.noprint{display:none!important}.pt{min-width:0;font-size:11px}}
@@ -133,12 +133,23 @@ body.mob .pt td:nth-child(5){grid-column:1/3}
 body.mob .pt td:nth-child(6){text-align:right!important}
 body.mob .pt td:nth-child(6) button{padding:6px 16px}
 </style>
-<style>.brand{background:#406084;color:#fff;padding:10px 14px;font-weight:600;letter-spacing:.5px}.brand small{opacity:.8;font-weight:400;margin-left:6px}@media print{.brand{display:none}}
+<style>
 .how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.how button{padding:12px 8px;line-height:1.4}.how button.on{background:var(--br);color:#fff}.how small{display:block;font-size:12px;opacity:.85}
-.step{font-weight:600;margin:12px 0 6px}.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs div{position:relative}.thumbs img{width:90px;height:120px;object-fit:cover;border:1px solid var(--ln);border-radius:6px}.thumbs b{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-weight:400}</style>
+.step{font-weight:600;margin:12px 0 6px}.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs div{position:relative}.thumbs img{width:90px;height:120px;object-fit:cover;border:1px solid var(--ln);border-radius:6px}.thumbs b{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-weight:400}
+body{background:#e9edf3}.page{max-width:860px;padding:0 0 30px}#printArea{padding:0;overflow:hidden;border-radius:0 0 16px 16px;box-shadow:0 8px 30px rgba(30,45,70,.08);margin-bottom:14px}#docv{border-radius:0}
+.page>.card:not(#printArea){margin:0 12px 14px;padding:22px 28px;border-radius:16px;box-shadow:0 8px 30px rgba(30,45,70,.08)}
+.ct{font-size:17px;font-weight:800;color:#2f5f95;margin:0 0 6px}.cp{margin:0 0 16px;font-size:14px;color:#6f7780}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.fg label{font-size:14px;margin:8px 0 4px}.fg input{border-radius:8px;padding:10px 12px}
+.chk{display:flex;gap:10px;align-items:center;margin:0 0 12px;padding:13px 16px;border:1.5px solid #c9d2de;border-radius:10px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}.chk input{width:20px;height:20px;margin:0;flex:none}
+.pad{border:2px dashed #c9d2de;background:#fafbfc;border-radius:10px;height:180px}
+.ph{display:flex;align-items:center;margin:8px 0 12px;font-size:13px;color:#8b939c}.ph button{margin-left:auto;border:0;background:#eef1f5;color:#5a636d;font-weight:600}
+button.big{width:100%;background:linear-gradient(145deg,#58789f,#263d58);border:0;color:#fff;font-weight:700;font-size:17px;padding:14px 26px;border-radius:12px;letter-spacing:.04em}
+.ft{text-align:center;padding:4px 16px 20px;color:#8b939c;font-size:13px}.ft button{font-weight:700;border-radius:12px;font-size:15px;padding:11px 24px;margin:0 4px 8px}.ft .dk{background:linear-gradient(145deg,#58789f,#263d58);border:0;color:#fff}
+.okb{text-align:center}.okb .b{font-size:40px;line-height:1.2;color:#2e7a4d}.okb h2{justify-content:center;font-size:21px;color:var(--ink);margin:0 0 4px}
+@media print{body{background:#fff}#printArea{border-radius:0;box-shadow:none}}
+@media(max-width:640px){.page>.card:not(#printArea){margin:0 0 12px;padding:18px 16px;border-radius:0}.fg{grid-template-columns:1fr}}</style>
 </head>
 <body>
-<div class="brand">i-Gem Studio<small>專案合作委刊單</small></div>
 <div id="root"><div class="loading">載入委刊單…</div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -183,36 +194,36 @@ function clientPage(no,t){
   $('root').innerHTML='<div class="loading">載入委刊單…</div>';
   pub({a:'doc',no:no,t:t}).then(function(r){
     if(r.err) return fail(r.err);
-    var h='<div class="page" style="max-width:860px"><div class="card" id="printArea"><div id="docv">'+r.html+'</div></div>';
-    if(r.status==='待確認') h+='<div class="card"><h2>✅ 已收到您的簽章</h2><p>i-Gem Studio 確認後會完成用印，屆時重新打開這個連結即可下載正式委刊單 PDF。</p></div>';
-    else if(r.signed) h+='<div class="card"><h2>✅ 已完成簽約</h2>'+(r.pdf?'<a href="'+esc(r.pdf)+'" target="_blank" rel="noopener"><button class="p">下載委刊單 PDF</button></a>':'')+'</div>';
+    var h='<div class="page"><div class="card" id="printArea"><div id="docv">'+r.html+'</div></div>';
+    if(r.status==='待確認') h+='<div class="card okb"><div class="b">✓</div><h2>已收到您的簽章，謝謝您！</h2><p class="cp">i-Gem Studio 確認後會完成用印，屆時重新打開這個連結即可下載正式委刊單 PDF。</p></div>';
+    else if(r.signed) h+='<div class="card okb"><div class="b">✓</div><h2>已完成簽約</h2>'+(r.pdf?'<a href="'+esc(r.pdf)+'" target="_blank" rel="noopener"><button class="p">下載委刊單 PDF</button></a>':'')+'</div>';
     else h+=custForm(r.cust||{})+signCard(r.how);
-    h+='<div style="text-align:center;margin-bottom:20px"><button class="g" onclick="window.print()">🖨 列印</button></div></div>';
+    h+='<div class="ft">'+(r.signed&&r.status!=='待確認'&&r.pdf?'':'<button class="dk" onclick="dlPdf()">📄 下載 PDF</button>')+'<button class="g" onclick="window.print()">列印</button><br><span id="dlm"></span></div></div>';
     $('root').innerHTML=h;
     if(!r.signed) setHow(r.how==='stamp'?'stamp':HOW);
   },function(){fail('連線失敗，請稍後重新整理再試一次');});
 }
 var CF=[['to','公司名稱（個人請填姓名）','',1],['brand','品牌名稱',''],['taxId','統一編號','numeric'],['title','發票抬頭（空白＝同公司名稱）',''],['contact','聯絡人',''],['phone','聯絡電話','tel'],['email','Email','email'],['addr','地址','']];
 function custForm(c){
-  return '<div class="card"><h2>1. 甲方（貴公司）資料</h2><p class="hint" style="margin-top:0">請填寫或確認以下資料，會印在委刊單上（專案名稱由我方填寫）。</p>'
-   +CF.map(function(f){return '<label>'+f[1]+(f[3]?' <span style="color:var(--bd)">*</span>':'')+'</label><input id="cf-'+f[0]+'" value="'+esc(c[f[0]]||'')+'"'+(f[2]?' inputmode="'+f[2]+'"':'')+(f[0]==='taxId'?' maxlength="8"':'')+' style="margin-bottom:8px">';}).join('')
-   +'<button class="g" style="width:100%" id="cfbtn" onclick="saveCust()">更新到委刊單上</button></div>';
+  return '<div class="card"><h3 class="ct">貴公司資料</h3><p class="cp">請填寫或確認，會印在委刊單的甲方資訊上。</p><div class="fg">'
+   +CF.map(function(f){return '<div><label>'+f[1]+(f[3]?' <span style="color:var(--bd)">*</span>':'')+'</label><input id="cf-'+f[0]+'" value="'+esc(c[f[0]]||'')+'"'+(f[2]?' inputmode="'+f[2]+'"':'')+(f[0]==='taxId'?' maxlength="8"':'')+'></div>';}).join('')
+   +'</div><button class="g" style="width:100%;margin-top:14px" id="cfbtn" onclick="saveCust()">更新到委刊單上</button></div>';
 }
 function signCard(how){
   if(how==='stamp') HOW='stamp';
-  return '<div class="card"><h2>2. 簽章方式</h2>'+(how==='stamp'?'<p class="hint" style="margin-top:0">本委刊單須由貴公司蓋公司章（列印蓋章後拍照上傳）。</p>':'<div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋公司章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>')
+  return '<div class="card"><h3 class="ct">確認並接受委刊</h3><p class="cp">請確認以上委刊內容無誤後完成簽章，再點「確認接受委刊」。不方便線上簽的話，可按最下方「下載 PDF」印出蓋章後拍照上傳。</p>'+(how==='stamp'?'<p class="hint" style="margin-top:0">本委刊單須由貴公司蓋公司章（列印蓋章後拍照上傳）。</p>':'<div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋公司章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>')
    +'<div id="hw-body"></div>'
-   +'<label class="sw" style="margin-top:10px"><input type="checkbox" id="agree">我已詳閱並同意本委刊單內容與約定事項</label>'
-   +'<button class="p" style="width:100%;margin-top:8px" id="sbtn" onclick="submitSign()">送出</button></div>';
+   +'<div style="height:16px"></div><label class="chk"><input type="checkbox" id="ok"><span>以上內容我確認無誤</span></label><label class="chk"><input type="checkbox" id="agree"><span>我已閱讀並同意說明與備註、委刊單約定事項</span></label>'
+   +'<button class="big" id="sbtn" onclick="submitSign()">確認接受委刊</button></div>';
 }
 function setHow(k){
   HOW=k;['stamp','sign'].forEach(function(x){var b=$('hw-'+x);if(b)b.classList.toggle('on',x===k);});
   var nm=$('sn')?$('sn').value:'';
-  if(k==='stamp') $('hw-body').innerHTML='<div class="step">① 下載／列印委刊單</div><p class="hint" style="margin:0 0 6px">會先把上面填的資料更新到委刊單，再開啟列印（手機可選「儲存為 PDF」）。</p><button onclick="printDoc()">🖨 列印／存成 PDF</button>'
+  if(k==='stamp') $('hw-body').innerHTML='<div class="step">① 下載／列印委刊單</div><p class="hint" style="margin:0 0 6px">會先把上面填的資料更新到委刊單。</p><button onclick="dlPdf()">📄 下載 PDF</button> <button class="g" onclick="printDoc()">列印</button>'
     +'<div class="step">② 蓋公司章，拍照上傳</div><p class="hint" style="margin:0 0 6px">每一頁都拍，最多 6 張；請拍清楚、完整。</p><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div class="thumbs" id="thumbs"></div>'
     +'<div class="step">③ 聯絡人姓名</div><input id="sn" placeholder="上傳人姓名" value="'+esc(nm)+'">';
-  else $('hw-body').innerHTML='<label>簽署人姓名</label><input id="sn" placeholder="請輸入姓名" value="'+esc(nm)+'"><div style="height:10px"></div><label>請在框內簽名</label><canvas class="pad" id="cpad"></canvas>'
-    +'<div style="margin-top:6px"><button class="s g" onclick="CP.clear()">清除重簽</button></div>';
+  else $('hw-body').innerHTML='<label>簽署人姓名</label><input id="sn" placeholder="請輸入姓名" value="'+esc(nm)+'"><div style="height:10px"></div><canvas class="pad" id="cpad"></canvas>'
+    +'<div class="ph"><span>↑ 請在框內簽名</span><button class="s" onclick="CP.clear()">清除重寫</button></div>';
   if(k==='sign') window.CP=pad($('cpad')); else drawThumbs();
 }
 function shrink(file){
@@ -248,16 +259,32 @@ function saveCust(quiet){
   },function(e){$('cfbtn').disabled=false;toast('連線失敗，請再試一次');throw e;});
 }
 function printDoc(){toast('更新資料中…');saveCust(true).then(function(){setTimeout(function(){window.print();},300);},function(){});}
+function openAll(){[].forEach.call(document.querySelectorAll('#docv details'),function(d){d.open=true;});}
+window.addEventListener('beforeprint',openAll);
+/* 直接下載 PDF（由 Apps Script 產生）；失敗就改用列印 */
+function dlPdf(){
+  var m=$('dlm'),pre=$('cfbtn')?saveCust(true):Promise.resolve();
+  pre.then(function(){
+    toast('PDF 產生中，約需 10 秒…');if(m)m.textContent='PDF 產生中…';
+    return pub({a:'pdf',no:L.no,t:L.t},60000,1).then(function(r){
+      if(!r.b64)throw new Error(r.err||'');
+      var bin=atob(r.b64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+      var u=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=r.name||(L.no+'.pdf');document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(u);},60000);if(m)m.textContent='已下載，請看瀏覽器的下載項目';
+    }).catch(function(){if(m)m.textContent='';toast('無法直接下載，請改按「列印」並選「儲存為 PDF」');});
+  },function(){});
+}
 function submitSign(){
   var cu=custVal(),ce=custChk(cu);if(ce){toast(ce);$('cf-to').focus();return;}
   var nm=$('sn').value.trim();if(!nm) return toast(HOW==='stamp'?'請填寫聯絡人姓名':'請填寫簽署人姓名');
   var req={a:HOW,no:L.no,t:L.t,name:nm,cust:cu};
   if(HOW==='stamp'){if(!IMGS.length) return toast('請上傳蓋好章的委刊單照片');req.imgs=IMGS;}
   else{if(CP.empty()) return toast('請在框內簽名');req.png=CP.data();}
-  if(!$('agree').checked) return toast('請勾選同意');
+  if(!$('ok').checked) return toast('請先勾選「以上內容我確認無誤」');
+  if(!$('agree').checked) return toast('請先勾選「我已閱讀並同意」');
   var b=$('sbtn');b.disabled=true;b.textContent='送出中…';
   function done(){toast('已送出，謝謝！');IMGS=[];clientPage(L.no,L.t);}
-  function reset(m){toast(m);b.disabled=false;b.textContent='送出';}
+  function reset(m){toast(m);b.disabled=false;b.textContent='確認接受委刊';}
   /* 送出後沒收到回應：去查這份是不是已經送成功了 */
   function check(){b.textContent='確認中…';pub({a:'doc',no:L.no,t:L.t},15000).then(function(r){if(r.signed)done();else reset('沒有送出成功，請再按一次');},function(){reset('網路不穩，請重新整理頁面確認是否已送出');});}
   pub(req,60000,1).then(function(r){
