@@ -205,7 +205,7 @@ function clientPage(no,t){
 }
 var CF=[['to','公司名稱（個人請填姓名）','',1],['brand','品牌名稱',''],['taxId','統一編號','numeric'],['title','發票抬頭（空白＝同公司名稱）',''],['contact','聯絡人',''],['phone','聯絡電話','tel'],['email','Email','email'],['addr','地址','']];
 function custForm(c){
-  return '<div class="card"><h3 class="ct">貴公司資料</h3><p class="cp">請填寫或確認，會印在委刊單的甲方資訊上。</p><div class="fg">'
+  return '<div class="card"><h3 class="ct">貴公司資料</h3><p class="cp">'+(c.taxId||c.phone||c.email||c.addr?'以下資料已先帶入，請貴公司確認；如有不符請直接修改，空白處請補填。':'請填寫或確認，會印在委刊單的甲方資訊上。')+'</p><div class="fg">'
    +CF.map(function(f){return '<div><label>'+f[1]+(f[3]?' <span style="color:var(--bd)">*</span>':'')+'</label><input id="cf-'+f[0]+'" value="'+esc(c[f[0]]||'')+'"'+(f[2]?' inputmode="'+f[2]+'"':'')+(f[0]==='taxId'?' maxlength="8"':'')+'></div>';}).join('')
    +'</div><button class="g" style="width:100%;margin-top:14px" id="cfbtn" onclick="saveCust()">更新到委刊單上</button></div>';
 }
