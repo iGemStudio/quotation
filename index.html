@@ -211,7 +211,7 @@ function custForm(c){
 }
 function signCard(how){
   if(how==='stamp') HOW='stamp';
-  return '<div class="card"><h3 class="ct">確認並接受委刊</h3><p class="cp">請確認以上委刊內容無誤後完成簽章，再點「確認接受委刊」。不方便線上簽的話，可按最下方「下載 PDF」印出蓋章後拍照上傳。</p>'+(how==='stamp'?'<p class="hint" style="margin-top:0">本委刊單須由貴公司蓋公司章（列印蓋章後拍照上傳）。</p>':'<div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋公司章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>')
+  return '<div class="card"><h3 class="ct">確認並接受委刊</h3><p class="cp">請確認以上委刊內容無誤後完成簽章，再點「確認接受委刊」。不方便線上簽的話，可按最下方「下載 PDF」印出蓋章後拍照回傳即可。</p>'+(how==='stamp'?'<p class="hint" style="margin-top:0">本委刊單須由貴公司蓋公司章（列印蓋章後拍照上傳）。</p>':'<div class="how"><button id="hw-stamp" onclick="setHow(\'stamp\')">🏢 蓋公司章<small>列印蓋公司章後拍照上傳</small></button><button id="hw-sign" onclick="setHow(\'sign\')">✍️ 線上簽名<small>個人或沒有公司章</small></button></div>')
    +'<div id="hw-body"></div>'
    +'<div style="height:16px"></div><label class="chk"><input type="checkbox" id="ok"><span>以上內容我確認無誤</span></label><label class="chk"><input type="checkbox" id="agree"><span>我已閱讀並同意說明與備註、委刊單約定事項</span></label>'
    +'<button class="big" id="sbtn" onclick="submitSign()">確認接受委刊</button></div>';
